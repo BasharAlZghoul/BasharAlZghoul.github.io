@@ -53,9 +53,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   font-size:.72rem;font-weight:800;letter-spacing:.02em;
 }
 .brand-name{font-size:1.06rem;font-weight:800;letter-spacing:-.01em}
-.nav{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
-.nav a{font-size:1rem;font-weight:800;color:var(--fg)}
-.nav a:hover,.nav a[aria-current="page"]{color:var(--accent)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.nav a{
+  font-size:1rem;font-weight:800;color:var(--fg);
+  padding:7px 13px;border-radius:8px;
+  transition:background-color .15s ease,color .15s ease;
+}
+.nav a:hover{background:rgba(2,40,81,.09);color:#0047BA}
+.nav a[aria-current="page"]{color:#0047BA;background:rgba(0,71,186,.10)}
+.brand .brand-name{transition:color .15s ease}
+.brand:hover .brand-name{color:#0047BA}
+@media (prefers-reduced-motion: reduce){
+  .nav a,.brand .brand-name{transition:none}
+}
 
 /* ---------- cover: text left, portrait right ---------- */
 .coverband{
